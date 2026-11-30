@@ -56,6 +56,14 @@ h1 .der{color:var(--der)}h1 .die{color:var(--die)}h1 .das{color:var(--das)}
 .btn .apple{width:22px;height:26px}
 .btn.soon{cursor:default}
 .note{font-size:14px;color:var(--muted);font-weight:700}
+/* The official store badges. Google's image has empty space around it, so it's drawn larger and pulled in. */
+.badges{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.badge{display:inline-block;line-height:0;border-radius:9px;transition:transform .15s}
+.badge:hover{transform:translateY(-2px)}
+.badge img{height:48px;width:auto}
+.badge img.gp{height:72px;margin:-12px -14px}
+.badge.soon{cursor:default}
+.badge.soon:hover{transform:none}
 .phone{width:280px;margin:0 auto;border-radius:46px;border:10px solid var(--ink);overflow:hidden;background:var(--ink);
   box-shadow:0 30px 60px -20px rgba(29,43,79,.45),0 8px 0 rgba(29,43,79,.15)}
 .phone img{width:100%;height:auto}
@@ -170,11 +178,11 @@ footer ul{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;margin:0;padd
       <h1>The tricky bits of German, as <span class="art"><span class="der">five</span>-<span class="die">minute</span></span> <span class="das">games</span>.</h1>
       <p class="lead">Der, die, das, plurals, cases and endings – plus 6,000 everyday words with natural voices. From A1 to B2.</p>
       <div class="cta">
-        <span class="btn soon" role="note">
-          <svg class="apple" viewBox="0 0 22 26" aria-hidden="true"><path fill="currentColor" d="M18.3 13.8c0-3.2 2.6-4.7 2.7-4.8-1.5-2.2-3.8-2.5-4.6-2.5-2-.2-3.8 1.2-4.8 1.2-1 0-2.5-1.1-4.1-1.1-2.1 0-4.1 1.2-5.2 3.1-2.2 3.8-.6 9.5 1.6 12.6 1.1 1.5 2.3 3.2 3.9 3.2 1.6-.1 2.2-1 4.1-1 1.9 0 2.4 1 4.1 1 1.7 0 2.8-1.5 3.8-3.1 1.2-1.7 1.7-3.4 1.7-3.5-.1 0-3.2-1.2-3.2-5.1zM15.2 4.4c.9-1.1 1.5-2.5 1.3-4-1.3.1-2.8.9-3.7 1.9-.8.9-1.5 2.4-1.3 3.9 1.4.1 2.8-.7 3.7-1.8z"/></svg>
-          <span><small>Coming soon to the</small>App Store</span>
-        </span>
-        <span class="note">iPhone · no account needed</span>
+        <div class="badges">
+          <a class="badge" id="ios-badge" href="#launch"><img src="badges/app-store.svg" alt="Download on the App Store" width="144" height="48"></a>
+          <a class="badge" id="android-badge" href="#launch"><img class="gp" src="badges/google-play.png" alt="Get it on Google Play" width="186" height="72"></a>
+        </div>
+        <span class="note" id="store-note">Coming soon · iPhone and Android · no account needed</span>
       </div>
     </div>
     <div><div class="phone"><img src="screens/monster-drop.jpg" width="560" height="1217" alt="Monster Drop: the word Mädchen falls toward the der, die and das monsters"></div></div>
@@ -252,10 +260,10 @@ footer ul{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;margin:0;padd
   </div>
 </section>
 
-<section class="launch">
+<section class="launch" id="launch">
   <div class="wrap">
     <h2>Free during launch – and for you, forever.</h2>
-    <p>Everyone who downloads German Snacks during the launch keeps every level free, for good. Coming soon to the App Store for iPhone.</p>
+    <p>Everyone who downloads German Snacks during the launch keeps every level free, for good. Coming soon for iPhone and Android.</p>
     <a class="btn" href="mailto:snacksgerman@gmail.com?subject=Tell%20me%20when%20German%20Snacks%20is%20out">Tell me when it's out</a>
   </div>
 </section>
@@ -281,5 +289,20 @@ footer ul{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;margin:0;padd
   </div>
 </footer>
 
+<script src="stores.js"></script>
+<script>
+  // Badges link to the stores once the links are in stores.js; until then they lead to "Tell me when it's out".
+  (function () {
+    var s = window.STORES || {};
+    [["ios-badge", s.appStore], ["android-badge", s.playStore]].forEach(function (b) {
+      var a = document.getElementById(b[0]);
+      if (b[1]) { a.href = b[1]; }
+      else { a.classList.add("soon"); a.setAttribute("aria-label", a.querySelector("img").alt + " (coming soon)"); }
+    });
+    if (s.appStore && s.playStore) document.getElementById("store-note").textContent = "iPhone and Android · no account needed";
+    else if (s.appStore) document.getElementById("store-note").textContent = "On iPhone now · Android coming soon · no account needed";
+    else if (s.playStore) document.getElementById("store-note").textContent = "On Android now · iPhone coming soon · no account needed";
+  })();
+</script>
 </body>
 </html>

@@ -21,9 +21,11 @@
   img{width:96px;height:96px;border-radius:22px;box-shadow:0 6px 0 rgba(29,43,79,.15)}
   h1{margin:18px 0 6px;font-size:32px}
   p{margin:0 0 24px;color:var(--muted);font-weight:600}
-  a.btn{display:block;margin:12px 0;padding:14px 20px;border-radius:16px;background:var(--ribbon);color:#fff;
-    font-weight:800;text-decoration:none;box-shadow:0 5px 0 var(--ribbon-shade)}
-  a.btn.alt{background:#fff;color:var(--ink);box-shadow:0 5px 0 #8FC3DA}
+  .badges{display:flex;flex-direction:column;align-items:center;gap:14px;margin:8px 0}
+  .badges a{display:inline-block;line-height:0}
+  .badges img{width:auto;height:56px;border-radius:0;box-shadow:none}
+  .badges img.gp{height:84px;margin:-14px 0}
+  .soon{font-size:14px;font-weight:700;color:var(--muted)}
   small{display:block;margin-top:22px;color:var(--muted)}
 </style>
 </head>
@@ -32,16 +34,19 @@
   <img src="../icon.png" alt="German Snacks">
   <h1>German Snacks</h1>
   <p>9 five-minute games for the tricky parts of German. Free, no account, no ads.</p>
-  <a class="btn" id="ios" href="#">Download on the App Store</a>
-  <a class="btn" id="android" href="#">Get it on Google Play</a>
+  <div class="badges">
+    <a id="ios" href="../"><img src="../badges/app-store.svg" alt="Download on the App Store"></a>
+    <a id="android" href="../"><img class="gp" src="../badges/google-play.png" alt="Get it on Google Play"></a>
+  </div>
+  <div class="soon" id="soon">Coming soon to iPhone and Android</div>
   <small><a href="../">More about the app</a></small>
 </main>
+<script src="../stores.js"></script>
 <script>
-  // The one link on every share card. Phones go straight to their store; everything else sees both buttons.
-  // Fill in a store link once that store's listing is live; until then the button leads to the main site.
-  var APP_STORE = "";   // once 1.0 is live: "https://apps.apple.com/app/id6839286410"
-  var PLAY_STORE = "";  // e.g. "https://play.google.com/store/apps/details?id=com.gizaw.germansnacks"
-  var HOME = "../";
+  // The one link on every share card. Phones go straight to their store; everything else sees both badges.
+  // The store links live in /stores.js; until one is filled in, its badge leads to the main site.
+  var s = window.STORES || {};
+  var APP_STORE = s.appStore || "", PLAY_STORE = s.playStore || "", HOME = "../";
 
   var ua = navigator.userAgent || "";
   var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
@@ -49,6 +54,7 @@
 
   document.getElementById("ios").href = APP_STORE || HOME;
   document.getElementById("android").href = PLAY_STORE || HOME;
+  if (APP_STORE && PLAY_STORE) document.getElementById("soon").style.display = "none";
 
   if (isIOS && APP_STORE) location.replace(APP_STORE);
   else if (isAndroid && PLAY_STORE) location.replace(PLAY_STORE);
